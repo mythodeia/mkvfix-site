@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support · MKVFix</title>
+  <meta name="description" content="Setup, troubleshooting and support contact for MKVFix.">
+  <link rel="icon" href="./marketing/assets/app-icon.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="shell site-header">
+    <a class="brand" href="./marketing/"><img src="./marketing/assets/app-icon.png" width="38" height="38" alt="">MKVFix</a>
+    <nav aria-label="Main navigation"><a href="./marketing/">Overview</a><a href="./support.html" aria-current="page">Support</a><a href="./">Privacy</a></nav>
+  </header>
+  
+<main id="content" class="shell document">
+  <p class="eyebrow">MKVFix for macOS</p>
+  <h1>Support</h1>
+  <p class="lede">Set up MKVFix, run your first batch, or troubleshoot an export.</p>
+  <section><h2>Get started</h2>
+    <ol>
+      <li>Use macOS 14 or later with FFmpeg and ffprobe installed. If you use Homebrew, run <code>brew install ffmpeg</code> in Terminal.</li>
+      <li>Drag MKV or MP4 files or folders into the queue. Select a file to choose its video, audio, and subtitle tracks.</li>
+      <li>Choose an output folder and select <strong>Review Export…</strong>. Verify the tracks and destinations, then start the export.</li>
+    </ol>
+  </section>
+  <section><h2>Troubleshooting</h2>
+    <details><summary>MKVFix can’t find FFmpeg or ffprobe</summary><p>Run <code>ffmpeg -version</code> and <code>ffprobe -version</code> in Terminal to confirm both tools are installed. Reopen MKVFix after installing them.</p></details>
+    <details><summary>The export failed</summary><p>Check that the output folder is writable and has enough free space. Open Activity for the FFmpeg error. Once you’ve addressed it, retry the job from the queue.</p></details>
+    <details><summary>Subtitles look different in the export</summary><p>MKVFix converts MP4 timed text to SRT for Matroska exports. Some styling can change during that conversion.</p></details>
+    <details><summary>I need a more compatible audio track</summary><p>Choose an AC-3 conversion mode for supported audio. Choose <strong>Keep Original + Add AC-3</strong> to keep the existing audio alongside a compatibility track.</p></details>
+  </section>
+  <section><h2>Contact support</h2><p>Include your MKVFix version, macOS version, what you were trying to do, and the error message. Remove personal file names and paths from logs before sharing them.</p>
+    <a class="button" href="mailto:mkvfix@gmail.com?subject=MKVFix%20Support">Email support</a>
+  </section>
+</main>
+  <footer class="shell site-footer">
+    <small>© 2026 Konstantinos Koronellos. All rights reserved.</small>
+    <nav aria-label="Footer navigation"><a href="./marketing/">Overview</a><a href="./support.html" aria-current="page">Support</a><a href="./">Privacy</a></nav>
+  </footer>
+</body>
+</html>
