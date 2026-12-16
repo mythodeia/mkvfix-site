@@ -6,6 +6,7 @@
   <title>Batch video processing for Mac · MKVFix</title>
   <meta name="description" content="Choose video, audio, and subtitle tracks and export MKV files in batches with MKVFix for macOS.">
   <link rel="icon" href="./assets/app-icon.png" type="image/png">
+  <script src="./theme.js"></script>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -75,5 +76,13 @@
     <small>© 2026 Konstantinos Koronellos. All rights reserved.</small>
     <nav aria-label="Footer navigation"><a href="./" aria-current="page">Overview</a><a href="./support.html">Support</a><a href="./privacy.html">Privacy</a></nav>
   </footer>
+  <dialog class="viewer" aria-label="Screenshot viewer">
+    <div class="viewer-tools">
+      <button type="button" class="zoom">Actual size</button>
+      <button type="button" class="close" autofocus>Close</button>
+    </div>
+    <div class="viewer-image"><img alt=""></div>
+  </dialog>
+  <script src="./viewer.js"></script>
 </body>
 </html>
