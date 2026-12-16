@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="marketing/assets/app-icon.png" alt="MKVFix app icon" width="128" height="128">
+  <img src="assets/app-icon.png" alt="MKVFix app icon" width="128" height="128">
 </p>
 
 <h1 align="center">MKVFix</h1>
@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="https://mythodeia.github.io/mkvfix-site/marketing/">Website</a>
+  <a href="https://mythodeia.github.io/mkvfix-site/">Website</a>
   ·
   <a href="https://mythodeia.github.io/mkvfix-site/support.html">Support</a>
   ·
-  <a href="https://mythodeia.github.io/mkvfix-site/">Privacy Policy</a>
+  <a href="https://mythodeia.github.io/mkvfix-site/privacy.html">Privacy Policy</a>
 </p>
 
 ## From import to export
