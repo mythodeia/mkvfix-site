@@ -35,13 +35,21 @@ MKVFix lets you choose which tracks to keep and export new Matroska files in bat
 
 ## Process files locally
 
-MKVFix requires macOS 14 or later and uses FFmpeg and ffprobe installed on your Mac. Media inspection and export run locally.
+MKVFix requires macOS 14 or later and includes FFmpeg and ffprobe. See [Open source](./index.html#open-source) for the license, source and build instructions. Media inspection and export run locally.
 
 ## Get help
 
 Visit the [Support page](https://mythodeia.github.io/mkvfix-site/support.html) for setup and troubleshooting, or email [mkvfix@gmail.com](mailto:mkvfix@gmail.com).
 
-Read the [Privacy Policy](https://mythodeia.github.io/mkvfix-site/) for details about local processing, website hosting, and support correspondence.
+Read the [Privacy Policy](https://mythodeia.github.io/mkvfix-site/privacy.html) for details about local processing, website hosting, and support correspondence.
+
+## Website settings
+
+Edit [js/config.js](js/config.js) to change the displayed euro price, support address or Mac App Store link. The price is display-only. Change pricing in App Store Connect separately.
+
+Once the listing is available, set `appStoreLive` to `true` and check the header on all three pages, both homepage download buttons and the QR caption. The static [QR image](assets/app-store-qr.png) encodes the product URL even before launch. Regenerate it if the URL changes.
+
+Preview with `python3 -m http.server 8000` from this directory. Screenshots open at their original aspect ratio and scale down to fit the window. Left and right arrows change screenshots. Escape closes the viewer.
 
 ## About this repository
 

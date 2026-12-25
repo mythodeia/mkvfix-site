@@ -1,0 +1,48 @@
+#!/bin/bash
+set -euo pipefail
+# Run from a writable directory with Xcode command line tools installed.
+# bash FFmpeg-Build.txt /path/to/ffmpeg-9.1.tar.xz
+archive=${1:?Pass the path to ffmpeg-9.1.tar.xz}
+echo "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433  $archive" | shasum -a 256 -c -
+# Hash both inputs and outputs so stale or incomplete builds are never reused.
+manifest() {
+  shasum -a 256 "$0" "$archive" Vendor/ffmpeg Vendor/ffprobe | cut -d ' ' -f 1
+}
+if [[ -x Vendor/ffmpeg && -x Vendor/ffprobe && -f Vendor/.ffmpeg-cache ]] &&
+   manifest | cmp -s - Vendor/.ffmpeg-cache; then
+  echo "Reusing cached universal FFmpeg helpers"
+  exit 0
+fi
+
+echo "Compiling universal FFmpeg helpers"
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+unset ARCHS CURRENT_ARCH CFLAGS CPPFLAGS LDFLAGS CC CXX LD AR AS NM STRIP
+export MACOSX_DEPLOYMENT_TARGET=14.0
+tar xf "$archive" -C "$work"
+for arch in arm64 x86_64; do
+  mkdir "$work/$arch"
+  (
+    cd "$work/$arch"
+    flags="-arch $arch -mmacosx-version-min=14.0"
+    ../ffmpeg-9.1/configure --arch="$arch" --target-os=darwin --enable-cross-compile \
+      --cc=clang --extra-cflags="$flags" --extra-ldflags="$flags" --disable-x86asm \
+      --disable-autodetect --disable-network --disable-debug --disable-doc --disable-ffplay \
+      --disable-encoders --enable-encoder=ac3,srt,subrip,wrapped_avframe,pcm_s16le \
+      --disable-muxers --enable-muxer=matroska,null --disable-protocols --enable-protocol=file,pipe
+    make -j8 ffmpeg ffprobe
+  )
+done
+mkdir -p Vendor
+for tool in ffmpeg ffprobe; do
+  lipo -create "$work/arm64/$tool" "$work/x86_64/$tool" -output "$work/$tool"
+  architectures=" $(lipo -archs "$work/$tool") "
+  [[ "$architectures" == *" arm64 "* && "$architectures" == *" x86_64 "* ]] || {
+    echo "error: Missing architecture in $tool ($architectures)" >&2
+    exit 1
+  }
+  cp -X "$work/$tool" "Vendor/$tool"
+  chmod 755 "Vendor/$tool"
+  otool -L "Vendor/$tool"
+done
+manifest > Vendor/.ffmpeg-cache

@@ -6,83 +6,261 @@
   <title>Batch video processing for Mac · MKVFix</title>
   <meta name="description" content="Choose video, audio, and subtitle tracks and export MKV files in batches with MKVFix for macOS.">
   <link rel="icon" href="./assets/app-icon.png" type="image/png">
-  <script src="./theme.js"></script>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/theme.js"></script>
+  <script src="./js/config.js" defer></script>
+  <script src="./js/site.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#content">Skip to content</a>
-  <header class="shell site-header">
-    <a class="brand" href="./"><img src="./assets/app-icon.png" width="38" height="38" alt="">MKVFix</a>
-    <nav aria-label="Main navigation"><a href="./" aria-current="page">Overview</a><a href="./support.html">Support</a><a href="./privacy.html">Privacy</a></nav>
-  </header>
-  
-<main id="content" class="shell">
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">Native macOS app · macOS 14+</p>
-      <h1>Keep the tracks you want.</h1>
-      <p class="lede">MKVFix turns a folder of MKV or MP4 files into a batch of Matroska exports with the audio, subtitles, and track settings you choose.</p>
-      <div class="actions">
-        <a class="button" href="#features">Explore features</a>
-        <a class="button secondary" href="./support.html">Setup &amp; support</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 7.5 12 3.2l8.5 4.3v9L12 20.8l-8.5-4.3z"/><path d="M3.5 7.5 12 11.8l8.5-4.3M12 11.8v9"/></symbol>
+      <symbol id="i-bubble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9.5L5 20v-4h.5A1.5 1.5 0 0 1 4 14.5z"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 20.5h17M6.5 17v-5M11 17V6.5M15.5 17v-8M20 17v-3"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.6v6.8l5.4-3.4z"/></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.8-.9 1.4-2-.5-1.3.4-2.5 1.8-2.5h1.6a3.7 3.7 0 0 0 3.7-3.7C20.5 7.6 16.7 3.5 12 3.5z"/><circle cx="7.8" cy="11" r="1.1" fill="currentColor"/><circle cx="10.5" cy="7.4" r="1.1" fill="currentColor"/><circle cx="15" cy="7.8" r="1.1" fill="currentColor"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="MKVFix home">
+        <img src="assets/app-icon.png" alt="" width="30" height="30">
+        MKVFix
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./support.html">Support</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-primary button-small" data-app-store aria-disabled="true">
+          <svg aria-hidden="true"><use href="#i-download"/></svg>
+          <span data-app-store-label data-live-label="Download" data-soon-label="Coming soon">Coming soon</span>
+        </a>
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch appearance">
+          <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Menu">
+          <svg aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
       </div>
     </div>
-    <figure class="hero-shot">
-      <a href="assets/workspace.webp"><img width="2628" height="1664" fetchpriority="high" src="assets/workspace.webp" alt="MKVFix workspace showing the file queue and editable video, audio and subtitle tracks"></a>
-      <figcaption>The MKVFix workspace on macOS</figcaption>
-    </figure>
-  </section>
-  <section class="feature-section" id="features">
-    <p class="eyebrow">The workflow</p>
-    <h2>From import to export</h2>
-    <div class="workflow">
-      <article><h3>Queue a whole folder</h3><p>Drag in MKV and MP4 files or scan folders and subfolders. MKVFix skips duplicates, sorts filenames naturally, and lets you reorder the queue.</p></article>
-      <article><h3>Choose and edit tracks</h3><p>Pick video, audio, and subtitles. Change track names, languages, and default or forced flags where available. Add external SRT files.</p></article>
-      <article><h3>Review the batch</h3><p>Check included tracks and output paths before exporting. MKVFix copies video, preserves chapters and attachments, and numbers filenames when needed.</p></article>
+  </header>
+
+  <main id="content">
+    <section class="hero">
+      <div class="container">
+        <img class="hero-icon" src="assets/app-icon.png" alt="MKVFix app icon" width="104" height="104">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span>MKVFix for Mac</div>
+        <h1>Keep the tracks you want.<br><span class="gradient">Keep the video quality.</span></h1>
+        <p class="lede">Choose audio and subtitles across a whole folder of MKV or MP4 files. Export new MKVs with the original video quality intact.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" data-app-store aria-disabled="true">
+            <svg aria-hidden="true"><use href="#i-download"/></svg>
+            <span data-app-store-label>Coming soon to the Mac App Store</span>
+          </a>
+          <a class="button button-secondary" href="#features">Explore features</a>
+        </div>
+        <p class="hero-meta">macOS 14 or later · Local processing · FFmpeg included</p>
+        <figure class="shot-frame hero-shot">
+          <a class="shot-trigger" href="assets/workspace.webp" aria-haspopup="dialog">
+            <img src="assets/workspace.webp" data-title="Workspace" alt="MKVFix queue with video, audio and subtitle track controls" width="2628" height="1664" fetchpriority="high">
+          </a>
+        </figure>
+        <div class="overview-points" id="overview" data-reveal>
+          <div class="card mini-card"><div class="tile-icon"><svg aria-hidden="true"><use href="#i-grid"/></svg></div><h3>Queue a folder</h3><p>Include subfolders, skip duplicates and drag files into the order you want.</p></div>
+          <div class="card mini-card"><div class="tile-icon"><svg aria-hidden="true"><use href="#i-keyboard"/></svg></div><h3>Edit tracks</h3><p>Rename tracks, change languages and set default or forced flags where available.</p></div>
+          <div class="card mini-card"><div class="tile-icon"><svg aria-hidden="true"><use href="#i-bubble"/></svg></div><h3>Bring your subtitles</h3><p>Drop external SRT files into Subtitles for the selected video, then filter the list to find your language.</p></div>
+        </div>
+      </div>
+    </section>
+    <div class="feature-index-anchor" id="features"></div>
+    <!-- Holds the sticky chip row, so it scrolls away after the last feature. -->
+    <div class="feature-list">
+    <div class="feature-index-wrap">
+      <div class="container">
+        <ul class="feature-index" aria-label="Features">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#info">Inspection</a></li>
+          <li><a href="#presets">Presets</a></li>
+          <li><a href="#review">Audio &amp; review</a></li>
+          <li><a href="#settings">Output</a></li>
+          <li><a href="#activity">Activity</a></li>
+          <li><a href="#appearance">Appearance</a></li>
+        </ul>
+      </div>
     </div>
-  </section>
-  <section class="showcase">
-    <div><p class="eyebrow">Audio compatibility</p><h2>Keep the original audio and add AC-3.</h2><p>Pass audio through, convert supported tracks to AC-3 stereo or 5.1, or keep the original and add a separate AC-3 track. Choose which track is marked default.</p></div>
-    <figure><a href="assets/review.webp"><img width="1320" height="1100" loading="lazy" src="assets/review.webp" alt="MKVFix Review Export window with tracks and planned output destinations"></a><figcaption>Review Export shows what each file will contain.</figcaption></figure>
-  </section>
-  <section class="feature-section">
-    <h2>Tools for repeat jobs</h2>
-    <div class="workflow">
-      <article><h3>File Information</h3><p>Search FFprobe metadata, inspect chapters and attachments, and copy a report or export raw JSON.</p></article>
-      <article><h3>Export activity</h3><p>See batch progress and live FFmpeg logs. Stop after the current file, retry a failed export, or reveal completed files in Finder.</p></article>
-      <article><h3>Track presets</h3><p>Switch between the built-in Keep All Tracks preset and your saved rules from the queue.</p></article>
+
+    <div class="container">
+      <article class="feature" id="info" data-reveal>
+        <div class="feature-copy">
+          <div class="kicker"><svg aria-hidden="true"><use href="#i-search"/></svg>Inspection</div>
+          <h3>See what’s inside the file.</h3>
+          <p>Open File Information with ⌥⌘I. Search across the container and its streams before deciding what to keep.</p>
+          <ul class="checks"><li>Inspect chapters, attachments and custom tags.</li><li>Copy a report or export the raw ffprobe JSON.</li></ul>
+        </div>
+        <figure class="shot-frame ">
+          <a class="shot-trigger" href="assets/info.webp" aria-haspopup="dialog">
+            <img src="assets/info.webp" data-title="Inspection" alt="File Information showing the selected movie’s streams, duration and chapter count" width="2440" height="1480" loading="lazy">
+          </a>
+        </figure>
+      </article>
+      <article class="feature flip" id="presets" data-reveal>
+        <div class="feature-copy">
+          <div class="kicker"><svg aria-hidden="true"><use href="#i-grid"/></svg>Presets</div>
+          <h3>Set your track rules once.</h3>
+          <p>Save a preset for each way you watch. Keep every audio language for a shared library, or choose a preferred language for a batch.</p>
+          <ul class="checks"><li>Set an audio format and order your subtitle rules.</li><li>Start from Keep All Tracks whenever you need the full set.</li></ul>
+        </div>
+        <figure class="shot-frame ">
+          <a class="shot-trigger" href="assets/presets.webp" aria-haspopup="dialog">
+            <img src="assets/presets.webp" data-title="Presets" alt="Saved audio preferences and subtitle rules alongside Keep All Tracks" width="1700" height="1354" loading="lazy">
+          </a>
+        </figure>
+      </article>
+      <article class="feature" id="review" data-reveal>
+        <div class="feature-copy">
+          <div class="kicker"><svg aria-hidden="true"><use href="#i-play"/></svg>Audio &amp; review</div>
+          <h3>Keep the original. Add AC-3.</h3>
+          <p>Give a second player a compatible soundtrack while keeping the original mix. Review both tracks and their destinations before export.</p>
+          <ul class="checks"><li>Choose passthrough, AC-3 stereo or 5.1 on supported tracks.</li><li>Downmix 7.1 to 5.1 and choose which track plays by default.</li></ul>
+        </div>
+        <figure class="shot-frame ">
+          <a class="shot-trigger" href="assets/review.webp" aria-haspopup="dialog">
+            <img src="assets/review.webp" data-title="Audio &amp; review" alt="Review Export with the included tracks and planned output paths" width="1320" height="1100" loading="lazy">
+          </a>
+        </figure>
+      </article>
+      <article class="feature flip" id="settings" data-reveal>
+        <div class="feature-copy">
+          <div class="kicker"><svg aria-hidden="true"><use href="#i-box"/></svg>Output</div>
+          <h3>Know where every file will go.</h3>
+          <p>Export to the source folder or choose a destination. Preview your filename suffix and let MKVFix number conflicting names.</p>
+          <ul class="checks"><li>Keep originals or move them to Trash after verification.</li><li>Get a notification when the export finishes.</li></ul>
+        </div>
+        <figure class="shot-frame ">
+          <a class="shot-trigger" href="assets/settings.webp" aria-haspopup="dialog">
+            <img src="assets/settings.webp" data-title="Output" alt="Output settings with a suffix preview, original handling and notifications" width="1700" height="1354" loading="lazy">
+          </a>
+        </figure>
+      </article>
+      <article class="feature" id="activity" data-reveal>
+        <div class="feature-copy">
+          <div class="kicker"><svg aria-hidden="true"><use href="#i-chart"/></svg>Activity</div>
+          <h3>Follow the batch as it runs.</h3>
+          <p>Watch elapsed time, speed and estimated time remaining. Open Activity with ⇧⌘L to see events and live FFmpeg output for each file.</p>
+          <ul class="checks"><li>Copy or save logs while the file is in the queue.</li><li>Skip a job, stop after this file or retry a failed export.</li></ul>
+        </div>
+        <figure class="shot-frame ">
+          <a class="shot-trigger" href="assets/activity.webp" aria-haspopup="dialog">
+            <img src="assets/activity.webp" data-title="Activity" alt="Activity panel showing completed track inspection for the selected file" width="2440" height="1480" loading="lazy">
+          </a>
+        </figure>
+      </article>
+      <article class="feature flip" id="appearance" data-reveal>
+        <div class="feature-copy">
+          <div class="kicker"><svg aria-hidden="true"><use href="#i-palette"/></svg>Appearance</div>
+          <h3>Choose your workspace.</h3>
+          <p>Match your Mac’s appearance or pick a light or dark window for MKVFix.</p>
+          <ul class="checks"><li>Choose an accent color for controls.</li><li>Preview background colors before you settle on one.</li></ul>
+        </div>
+        <figure class="shot-frame ">
+          <a class="shot-trigger" href="assets/appearance.webp" aria-haspopup="dialog">
+            <img src="assets/appearance.webp" data-title="Appearance" alt="Appearance settings with background previews and accent colors" width="1700" height="1354" loading="lazy">
+          </a>
+        </figure>
+      </article>
     </div>
-  </section>
-  <section class="feature-section" id="settings">
-    <h2>Make MKVFix your own</h2>
-    <div class="settings-gallery">
-      <figure>
-        <a href="assets/settings.webp" aria-label="View full-size Output Settings screenshot"><img src="assets/settings.webp" width="1700" height="1354" loading="lazy" alt="Output settings with a filename suffix preview, original-file handling, and export notifications"></a>
-        <figcaption><h3>Output settings</h3><p>Preview your filename suffix, choose what happens to originals after export, and turn on completion notifications.</p></figcaption>
-      </figure>
-      <figure>
-        <a href="assets/presets.webp" aria-label="View full-size Presets screenshot"><img src="assets/presets.webp" width="1700" height="1354" loading="lazy" alt="Presets tab showing the built-in Keep All Tracks preset and a saved preset with audio and subtitle rules"></a>
-        <figcaption><h3>Track presets</h3><p>Save audio language, format, and subtitle priority rules to reuse across batches.</p></figcaption>
-      </figure>
-      <figure>
-        <a href="assets/appearance.webp" aria-label="View full-size Appearance screenshot"><img src="assets/appearance.webp" width="1700" height="1354" loading="lazy" alt="Appearance tab with Light, Dark, and System modes, accent swatches, and background previews"></a>
-        <figcaption><h3>Appearance</h3><p>Choose Light, Dark, or System mode, then pick a background and a preset or custom accent color.</p></figcaption>
-      </figure>
     </div>
+    <section class="section container" id="pricing">
+      <div class="section-head"><h2>Features and pricing</h2></div>
+      <div class="card compare-card">
+        <table class="compare">
+          <thead><tr><th scope="col">MKVFix</th><th scope="col"><span data-price></span> <small>Mac App Store price · Varies by region</small></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Import</th><td>Add MKV and MP4 files or folders. Scan subfolders, skip duplicates and drag queued files into export order.</td></tr>
+            <tr><th scope="row">File Information</th><td>Search metadata, inspect chapters and attachments, copy a report or export JSON.</td></tr>
+            <tr><th scope="row">Track editing</th><td>Select video, audio and subtitle tracks. Edit names, languages and default or forced flags where available.</td></tr>
+            <tr><th scope="row">Subtitles</th><td>Drag in external SRT files, filter tracks and apply ordered language rules.</td></tr>
+            <tr><th scope="row">Presets</th><td>Save audio and subtitle preferences for future batches.</td></tr>
+            <tr><th scope="row">Audio</th><td>Pass through, convert to AC-3 stereo or 5.1, or keep the original alongside AC-3 on supported tracks.</td></tr>
+            <tr><th scope="row">MKV export</th><td>Copy video without re-encoding. Preserve chapters and attachments. Review tracks and filenames before starting.</td></tr>
+            <tr><th scope="row">File handling</th><td>Choose output folders and suffixes, avoid name collisions and optionally move verified originals to Trash.</td></tr>
+            <tr><th scope="row">Batch controls</th><td>Cancel the active job and continue, stop after the current file, retry failed or cancelled jobs and reveal results in Finder.</td></tr>
+            <tr><th scope="row">Monitoring</th><td>Track speed and remaining time, save per-file logs and enable completion notifications.</td></tr>
+            <tr><th scope="row">Personalization</th><td>Choose System, Light or Dark, an accent color and a workspace background.</td></tr>
+            <tr><th scope="row">Requirements</th><td>macOS 14 Sonoma or later. FFmpeg and ffprobe are included. Processing runs locally without an account.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta card" data-reveal>
+          <div class="cta-copy">
+            <img class="cta-icon" src="assets/app-icon.png" alt="" width="84" height="84">
+            <h2>Ready for your next batch?</h2>
+            <p>MKVFix for macOS 14 Sonoma and later. All your media stays on your Mac.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" data-app-store aria-disabled="true">
+                <svg aria-hidden="true"><use href="#i-download"/></svg>
+                <span data-app-store-label>Coming soon to the Mac App Store</span>
+              </a>
+              <a class="button button-secondary" href="./support.html">Get support</a>
+            </div>
+          </div>
+          <figure class="qr">
+            <div class="qr-code">
+              <img src="assets/app-store-qr.png" alt="QR code linking to MKVFix on the App Store" width="172" height="172">
+            </div>
+            <figcaption><span class="qr-dot" aria-hidden="true"></span><span data-qr-caption>Scan to see it on the App Store at launch</span></figcaption>
+            <span class="qr-tile" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+          </figure>
+        </div>
+      </div>
+    </section>
+  <section class="container doc section" id="open-source">
+    <h2>Open source</h2>
+    <p>MKVFix includes FFmpeg 9.1 and ffprobe, copyright © the <a href="https://ffmpeg.org/" target="_blank" rel="noopener noreferrer">FFmpeg</a> developers, under the <a href="./ffmpeg/FFmpeg-License.txt" target="_blank" rel="noopener noreferrer">GNU LGPL 2.1 or later</a>. MKVFix is independent of the FFmpeg project.</p>
+    <p><a href="https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz" target="_blank" rel="noopener noreferrer">Download the unmodified FFmpeg 9.1 source</a> · <a href="./ffmpeg/FFmpeg-Build.txt" target="_blank" rel="noopener noreferrer">Build instructions</a></p>
+    <p>The corresponding source, license and build instructions are also available in MKVFix under <strong>Settings → About</strong>.</p>
   </section>
-  <aside class="callout"><div><h2>Runs on your Mac</h2><p>MKVFix requires macOS 14 or later and uses local FFmpeg and ffprobe tools.</p></div><a class="button" href="./support.html">Get started</a></aside>
 </main>
-  <footer class="shell site-footer">
-    <small>© 2026 Konstantinos Koronellos. All rights reserved.</small>
-    <nav aria-label="Footer navigation"><a href="./" aria-current="page">Overview</a><a href="./support.html">Support</a><a href="./privacy.html">Privacy</a></nav>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <a class="brand" href="./"><img src="assets/app-icon.png" alt="" width="30" height="30">MKVFix</a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./support.html">Support</a>
+        </nav>
+      </div>
+      <p class="footer-note">© <span data-year>2026</span> Konstantinos Koronellos. All rights reserved.</p>
+    </div>
   </footer>
   <dialog class="viewer" aria-label="Screenshot viewer">
-    <div class="viewer-tools">
-      <button type="button" class="zoom">Actual size</button>
-      <button type="button" class="close" autofocus>Close</button>
+    <div class="tools">
+      <button class="prev" aria-label="Previous screenshot">←</button>
+      <output aria-live="polite"></output>
+      <button class="next" aria-label="Next screenshot">→</button>
+      <button class="close" autofocus aria-label="Close screenshot">✕</button>
     </div>
-    <div class="viewer-image"><img alt=""></div>
+    <img alt="">
   </dialog>
-  <script src="./viewer.js"></script>
+  <script src="./js/viewer.js"></script>
 </body>
 </html>
