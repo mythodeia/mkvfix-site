@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Batch video processing for Mac · MKVFix</title>
-  <meta name="description" content="Reorder audio and subtitles, extract individual tracks and batch export MKVs on your Mac without re-encoding video.">
+  <meta name="description" content="Build track rules, detect subtitle languages and adjust timing on your Mac. Extract tracks or batch export MKVs without re-encoding video.">
   <link rel="icon" href="./assets/app-icon.png" type="image/png">
   <link rel="stylesheet" href="./css/styles.css">
   <script src="./js/theme.js"></script>
@@ -65,7 +65,7 @@
         <img class="hero-icon" src="assets/app-icon.png" alt="MKVFix app icon" width="104" height="104">
         <div class="eyebrow"><span class="dot" aria-hidden="true"></span>MKVFix for Mac</div>
         <h1>Keep the tracks you want.<br><span class="gradient">Keep the video quality.</span></h1>
-        <p class="lede">Choose audio and subtitles for a folder of MKV or MP4 files. Reorder tracks in each file. Save individual tracks or export new MKVs without re-encoding the video.</p>
+        <p class="lede">Choose audio and subtitles across a folder of MKV or MP4 files with reusable rules. Fine-tune subtitle timing per track. Save individual tracks or export new MKVs without re-encoding the video.</p>
         <div class="hero-actions">
           <a class="button button-primary" data-app-store aria-disabled="true">
             <svg aria-hidden="true"><use href="#i-download"/></svg>
@@ -82,7 +82,7 @@
         <div class="overview-points" id="overview" data-reveal>
           <div class="card mini-card"><div class="tile-icon"><svg aria-hidden="true"><use href="#i-grid"/></svg></div><h3>Queue a folder</h3><p>Scan subfolders, skip duplicates and search by filename, season or episode.</p></div>
           <div class="card mini-card"><div class="tile-icon"><svg aria-hidden="true"><use href="#i-keyboard"/></svg></div><h3>Edit tracks</h3><p>Drag audio and subtitles into order, rename tracks and set default or forced flags.</p></div>
-          <div class="card mini-card"><div class="tile-icon"><svg aria-hidden="true"><use href="#i-bubble"/></svg></div><h3>Bring your subtitles</h3><p>Drop external SRT files into Subtitles for the selected video, then filter the list to find your language.</p></div>
+          <div class="card mini-card"><div class="tile-icon"><svg aria-hidden="true"><use href="#i-bubble"/></svg></div><h3>Bring your subtitles</h3><p>Drop in SRT, ASS, SSA or SUP files. Detect languages in untagged text and adjust timing before export.</p></div>
         </div>
       </div>
     </section>
@@ -97,6 +97,9 @@
           <li><a href="#extract">Extraction</a></li>
           <li><a href="#info">Inspection</a></li>
           <li><a href="#presets">Presets</a></li>
+          <li><a href="#rules">Smart Rules</a></li>
+          <li><a href="#detection">Language detection</a></li>
+          <li><a href="#sync">Subtitle sync</a></li>
           <li><a href="#review">Audio &amp; review</a></li>
           <li><a href="#settings">Output</a></li>
           <li><a href="#energy">Dock &amp; energy</a></li>
@@ -117,7 +120,7 @@
         </div>
         <figure class="shot-frame">
           <a class="shot-trigger" href="assets/order.webp" aria-haspopup="dialog">
-            <img src="assets/order.webp" data-title="Search &amp; order" alt="Two Alpine search results with Spanish above English in both Audio and Subtitles" width="2640" height="1632" loading="lazy">
+            <img src="assets/order.webp" data-title="Search &amp; order" alt="Episode search with Spanish moved above English in Audio and Subtitles" width="2640" height="1632" loading="lazy">
           </a>
         </figure>
       </article>
@@ -130,7 +133,7 @@
         </div>
         <figure class="shot-frame">
           <a class="shot-trigger" href="assets/extract.webp" aria-haspopup="dialog">
-            <img src="assets/extract.webp" data-title="Extraction" alt="Extract Tracks with English AAC audio and SRT subtitles selected for two separate files" width="2640" height="1632" loading="lazy">
+            <img src="assets/extract.webp" data-title="Extraction" alt="Extract Tracks with individual choices for audio and subtitles" width="2640" height="1632" loading="lazy">
           </a>
         </figure>
       </article>
@@ -150,17 +153,56 @@
       <article class="feature flip" id="presets" data-reveal>
         <div class="feature-copy">
           <div class="kicker"><svg aria-hidden="true"><use href="#i-grid"/></svg>Presets</div>
-          <h3>Set your track rules once.</h3>
-          <p>Save a preset for each way you watch. Keep every audio language for a shared library, or choose a preferred language for a batch.</p>
-          <ul class="checks"><li>Set an audio format and order your subtitle rules.</li><li>Start from Keep All Tracks whenever you need the full set.</li></ul>
+          <h3>Choose what stays in the mix.</h3>
+          <p>Keep several languages for a shared library, skip commentary or exclude image subtitles. Flag files that lack a match.</p>
+          <ul class="checks"><li>Apply a preset to one file, a selection or the whole queue.</li><li>Check the applied preset on each file. MKVFix asks before replacing manual track edits.</li></ul>
         </div>
         <figure class="shot-frame ">
           <a class="shot-trigger" href="assets/presets.webp" aria-haspopup="dialog">
-            <img src="assets/presets.webp" data-title="Presets" alt="Saved audio preferences and subtitle rules alongside Keep All Tracks" width="1700" height="1354" loading="lazy">
+            <img src="assets/presets.webp" data-title="Presets" alt="Track Selection in the Home Cinema preset editor with audio and subtitle options" width="1700" height="1354" loading="lazy">
           </a>
         </figure>
       </article>
-      <article class="feature" id="review" data-reveal>
+      <article class="feature" id="rules" data-reveal>
+        <div class="feature-copy">
+          <div class="kicker"><svg aria-hidden="true"><use href="#i-grid"/></svg>Smart Rules</div>
+          <h3>Build rules visually.</h3>
+          <p>Build a rule for players that need AC-3. Match DTS tracks with at least six channels, keep the original and make the AC-3 copy the default.</p>
+          <ul class="checks"><li>Require all conditions or accept any. Rules run in order on selected tracks.</li><li>Rename tracks, set flags or mark files for review.</li></ul>
+        </div>
+        <figure class="shot-frame ">
+          <a class="shot-trigger" href="assets/rules.webp" aria-haspopup="dialog">
+            <img src="assets/rules.webp" data-title="Smart Rules" alt="Smart Rules editor matching DTS audio with six or more channels and making the added AC-3 track the default" width="1700" height="1354" loading="lazy">
+          </a>
+        </figure>
+      </article>
+      <article class="feature flip" id="detection" data-reveal>
+        <div class="feature-copy">
+          <div class="kicker"><svg aria-hidden="true"><use href="#i-search"/></svg>Language detection</div>
+          <h3>Find your language without a tag.</h3>
+          <p>MKVFix samples untagged subtitle text on your Mac. Search for a language or let your preset select it, even when the file has no language tag.</p>
+          <ul class="checks"><li>Set the minimum confidence from 70% to 100%. The default is 90%.</li><li>Use matches for selection alone or write the tags into the new MKV. Existing tags take priority and image subtitles are skipped.</li></ul>
+        </div>
+        <figure class="shot-frame ">
+          <a class="shot-trigger" href="assets/detection.webp" aria-haspopup="dialog">
+            <img src="assets/detection.webp" data-title="Language detection" alt="French, Spanish and German SRT tracks identified automatically and marked Detected" width="2640" height="1632" loading="lazy">
+          </a>
+        </figure>
+      </article>
+      <article class="feature" id="sync" data-reveal>
+        <div class="feature-copy">
+          <div class="kicker"><svg aria-hidden="true"><use href="#i-bubble"/></svg>Subtitle sync</div>
+          <h3>Put subtitles back in sync.</h3>
+          <p>Subtitles appearing too soon? Click the clock beside that track and add 750 ms to show each line three quarters of a second later. Use a negative offset to show it earlier.</p>
+          <ul class="checks"><li>Adjust SRT, ASS, SSA, PGS, VobSub, DVB and MP4 timed text independently.</li><li>Check offsets in Review Export. Only the new MKV gets the timing change.</li></ul>
+        </div>
+        <figure class="shot-frame ">
+          <a class="shot-trigger" href="assets/sync.webp" aria-haspopup="dialog">
+            <img src="assets/sync.webp" data-title="Subtitle sync" alt="Subtitle Timing popover showing a 750 millisecond delay on the English track" width="2672" height="1632" loading="lazy">
+          </a>
+        </figure>
+      </article>
+      <article class="feature flip" id="review" data-reveal>
         <div class="feature-copy">
           <div class="kicker"><svg aria-hidden="true"><use href="#i-play"/></svg>Audio &amp; review</div>
           <h3>Keep the original. Add AC-3.</h3>
@@ -173,7 +215,7 @@
           </a>
         </figure>
       </article>
-      <article class="feature flip" id="settings" data-reveal>
+      <article class="feature" id="settings" data-reveal>
         <div class="feature-copy">
           <div class="kicker"><svg aria-hidden="true"><use href="#i-box"/></svg>Output</div>
           <h3>Know where every file will go.</h3>
@@ -186,7 +228,7 @@
           </a>
         </figure>
       </article>
-      <article class="feature" id="energy" data-reveal>
+      <article class="feature flip" id="energy" data-reveal>
         <div class="feature-copy">
           <div class="kicker"><svg aria-hidden="true"><use href="#i-chart"/></svg>Dock &amp; energy</div>
           <h3>Check progress from the Dock.</h3>
@@ -199,7 +241,7 @@
           </a>
         </figure>
       </article>
-      <article class="feature flip" id="pause" data-reveal>
+      <article class="feature" id="pause" data-reveal>
         <div class="feature-copy">
           <div class="kicker"><svg aria-hidden="true"><use href="#i-play"/></svg>Pause &amp; resume</div>
           <h3>Pick up where you paused.</h3>
@@ -212,7 +254,7 @@
           </a>
         </figure>
       </article>
-      <article class="feature" id="activity" data-reveal>
+      <article class="feature flip" id="activity" data-reveal>
         <div class="feature-copy">
           <div class="kicker"><svg aria-hidden="true"><use href="#i-chart"/></svg>Activity</div>
           <h3>Follow the batch as it runs.</h3>
@@ -225,7 +267,7 @@
           </a>
         </figure>
       </article>
-      <article class="feature flip" id="appearance" data-reveal>
+      <article class="feature" id="appearance" data-reveal>
         <div class="feature-copy">
           <div class="kicker"><svg aria-hidden="true"><use href="#i-palette"/></svg>Appearance</div>
           <h3>Choose your workspace.</h3>
@@ -252,8 +294,12 @@
             <tr><th scope="row">Track editing</th><td>Select video, audio and subtitle tracks. Edit names, languages and default or forced flags where available.</td></tr>
             <tr><th scope="row">Track order</th><td>Drag audio and subtitle tracks into order independently. Reset either section without losing edits.</td></tr>
             <tr><th scope="row">Track extraction</th><td>Save one or several embedded audio and subtitle tracks as separate files. Extract embedded fonts with ASS or SSA subtitles.</td></tr>
-            <tr><th scope="row">Subtitles</th><td>Drag in external SRT files, filter tracks and apply ordered language rules.</td></tr>
-            <tr><th scope="row">Presets</th><td>Save audio and subtitle preferences for future batches.</td></tr>
+            <tr><th scope="row">Subtitles</th><td>Add external SRT, ASS, SSA and SUP files. Filter tracks and apply ordered language rules. MP4 timed text converts to SRT.</td></tr>
+            <tr><th scope="row">Language detection</th><td>Identify untagged text subtitles locally. Set a 70–100% confidence threshold per preset. Match only, export detected tags or ignore detections.</td></tr>
+            <tr><th scope="row">Subtitle synchronization</th><td>Shift supported embedded and external tracks independently in milliseconds. Review offsets before MKV export. Extraction keeps original timing.</td></tr>
+            <tr><th scope="row">Presets</th><td>Select multiple languages, exclude commentary or image subtitles and flag missing matches. Apply presets on import or to one, several or all queued files.</td></tr>
+            <tr><th scope="row">Visual rule builder</th><td>Run Smart Rules in order after track selection. Match all or any conditions to rename tracks, set default or forced flags, control AC-3 audio or flag files for review.</td></tr>
+            <tr><th scope="row">User manual</th><td>Choose Help → Open User Manual to browse instructions inside MKVFix.</td></tr>
             <tr><th scope="row">Audio</th><td>Pass through, convert to AC-3 stereo or 5.1, or keep the original alongside AC-3 on supported tracks.</td></tr>
             <tr><th scope="row">MKV export</th><td>Copy video without re-encoding. Preserve chapters and attachments. Review tracks and filenames before starting.</td></tr>
             <tr><th scope="row">File handling</th><td>Choose output folders and suffixes, avoid name collisions and optionally move verified originals to Trash.</td></tr>

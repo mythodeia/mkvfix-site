@@ -426,7 +426,7 @@ p { margin: 0; text-wrap: pretty; }
 }
 .feature-index a.is-current { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
-@media (max-width: 1160px) {
+@media screen {
   .feature-index-wrap { padding: 10px 0 14px; background: linear-gradient(var(--bg) 82%, transparent); }
   .feature-index-wrap .container { width: 100%; max-width: none; padding-inline: 0; }
   /* Edge to edge, fading on each side that has more chips. */
@@ -441,6 +441,9 @@ p { margin: 0; text-wrap: pretty; }
     scrollbar-width: none;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
     mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+  }
+  @media (min-width: 1440px) {
+    .feature-index { justify-content: safe center; }
   }
   .feature-index.has-before { --fade-start: 48px; }
   .feature-index.has-after { --fade-end: 48px; }

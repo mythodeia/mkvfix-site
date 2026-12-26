@@ -21,7 +21,7 @@
 MKVFix lets you choose which tracks to keep and export new Matroska files in batches. It copies video without re-encoding and preserves chapters and attachments.
 
 - **Batch queue:** add MKV or MP4 files and folders, scan subfolders, search by filename or episode, and reorder files before exporting.
-- **Track editing:** choose video, audio, and subtitle tracks, edit names and languages, set default or forced flags where available, and import external SRT subtitles.
+- **Track editing:** choose video, audio, and subtitle tracks, edit names and languages, set default or forced flags where available, and import external SRT, ASS, SSA and SUP subtitles.
 - **Track order and extraction:** reorder audio and subtitles independently, or save embedded tracks as separate files without changing export selections.
 - **Audio compatibility:** pass audio through, convert supported tracks to AC-3 stereo or 5.1, or keep the original and add a separate AC-3 track.
 - **Export review:** check included tracks and output paths before starting. MKVFix numbers filenames to avoid overwriting existing files.
@@ -30,7 +30,11 @@ MKVFix lets you choose which tracks to keep and export new Matroska files in bat
 
 ## Make it yours
 
-- Save track presets with audio language and format preferences and ordered subtitle rules.
+- Apply presets to new imports, one queued file, a selection or the whole queue. Select multiple languages and exclude commentary or image subtitles.
+- Build ordered Smart Rules to rename selected tracks, set flags, add compatible AC-3 audio or flag files for review.
+- Detect untagged text subtitle languages locally and optionally export detected tags.
+- Shift supported subtitles independently in milliseconds during MKV export. Extraction retains original timing.
+- Open the built-in user manual from the Help menu.
 - Set an output filename suffix, choose how to handle originals after a verified export, and enable completion notifications.
 - Show progress in the Dock and choose when to prevent sleep during exports.
 - Choose Light, Dark, or System mode and customize the workspace background and accent color.
