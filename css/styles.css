@@ -426,7 +426,7 @@ p { margin: 0; text-wrap: pretty; }
 }
 .feature-index a.is-current { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
-@media (max-width: 900px) {
+@media (max-width: 1160px) {
   .feature-index-wrap { padding: 10px 0 14px; background: linear-gradient(var(--bg) 82%, transparent); }
   .feature-index-wrap .container { width: 100%; max-width: none; padding-inline: 0; }
   /* Edge to edge, fading on each side that has more chips. */

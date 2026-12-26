@@ -20,17 +20,19 @@
 
 MKVFix lets you choose which tracks to keep and export new Matroska files in batches. It copies video without re-encoding and preserves chapters and attachments.
 
-- **Batch queue:** add MKV or MP4 files and folders, scan subfolders, and reorder files before exporting.
+- **Batch queue:** add MKV or MP4 files and folders, scan subfolders, search by filename or episode, and reorder files before exporting.
 - **Track editing:** choose video, audio, and subtitle tracks, edit names and languages, set default or forced flags where available, and import external SRT subtitles.
+- **Track order and extraction:** reorder audio and subtitles independently, or save embedded tracks as separate files without changing export selections.
 - **Audio compatibility:** pass audio through, convert supported tracks to AC-3 stereo or 5.1, or keep the original and add a separate AC-3 track.
 - **Export review:** check included tracks and output paths before starting. MKVFix numbers filenames to avoid overwriting existing files.
-- **Export activity:** follow batch progress and live FFmpeg logs, retry failed jobs, and reveal completed exports in Finder.
+- **Export activity:** pause and resume while the app stays open, follow live FFmpeg logs, retry failed jobs, and reveal completed exports in Finder. Copy and Save Log redact local paths. [Review what remains visible](./privacy.html#logs).
 - **File Information:** search FFprobe metadata, inspect chapters and attachments, and copy a report or export raw JSON.
 
 ## Make it yours
 
 - Save track presets with audio language and format preferences and ordered subtitle rules.
 - Set an output filename suffix, choose how to handle originals after a verified export, and enable completion notifications.
+- Show progress in the Dock and choose when to prevent sleep during exports.
 - Choose Light, Dark, or System mode and customize the workspace background and accent color.
 
 ## Process files locally

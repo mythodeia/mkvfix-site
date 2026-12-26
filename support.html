@@ -71,11 +71,13 @@
   </section>
   <section id="topic-1"><h2>Troubleshooting</h2>
     <details><summary>MKVFix can’t find FFmpeg or ffprobe</summary><p>Reinstall MKVFix to restore the bundled tools. If the message persists, contact support with your app and macOS versions.</p></details>
+    <details><summary>How do I save just the audio or subtitles?</summary><p>Select one inspected file and click <strong>Extract</strong>. Check the tracks you want and choose a destination. To save one embedded track, right-click it and choose <strong>Extract Track</strong>.</p></details>
+    <details><summary>Can I quit while an export is paused?</summary><p>Keep MKVFix open to resume from the same point. Quitting discards unfinished output. To take a break between files, choose <strong>Stop After Current File</strong> and reopen Review Export later in the same session.</p></details>
     <details><summary>The export failed</summary><p>Check that the output folder is writable and has enough free space. Open Activity for the FFmpeg error. Once you’ve addressed it, retry the job from the queue.</p></details>
     <details><summary>Subtitles look different in the export</summary><p>MKVFix converts MP4 timed text to SRT for Matroska exports. Some styling can change during that conversion.</p></details>
     <details><summary>I need a more compatible audio track</summary><p>Choose an AC-3 conversion mode for supported audio. Choose <strong>Keep Original + Add AC-3</strong> to keep the existing audio alongside a compatibility track.</p></details>
   </section>
-  <section id="topic-2"><h2>Contact support</h2><p>Include your MKVFix version, macOS version, what you were trying to do, and the error message. Remove personal file names and paths from logs before sharing them.</p>
+  <section id="topic-2"><h2>Contact support</h2><p>Include your MKVFix version, macOS version, what you were trying to do, and the error message. Use <strong>Copy</strong> or <strong>Save Log</strong> in Activity to redact local paths. Copying selected text directly keeps the paths. Check for filenames and other <a href="./privacy.html#logs">identifying details</a> before sharing.</p>
     <a class="button button-primary" data-email data-email-keep-label data-email-subject="MKVFix Support" href="mailto:mkvfix@gmail.com?subject=MKVFix%20Support" target="_blank" rel="noopener noreferrer">Email support</a>
   </section>
 </div>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Batch video processing for Mac · MKVFix</title>
-  <meta name="description" content="Choose video, audio, and subtitle tracks and export MKV files in batches with MKVFix for macOS.">
+  <meta name="description" content="Reorder audio and subtitles, extract individual tracks and batch export MKVs on your Mac without re-encoding video.">
   <link rel="icon" href="./assets/app-icon.png" type="image/png">
   <link rel="stylesheet" href="./css/styles.css">
   <script src="./js/theme.js"></script>
@@ -65,7 +65,7 @@
         <img class="hero-icon" src="assets/app-icon.png" alt="MKVFix app icon" width="104" height="104">
         <div class="eyebrow"><span class="dot" aria-hidden="true"></span>MKVFix for Mac</div>
         <h1>Keep the tracks you want.<br><span class="gradient">Keep the video quality.</span></h1>
-        <p class="lede">Choose audio and subtitles across a whole folder of MKV or MP4 files. Export new MKVs with the original video quality intact.</p>
+        <p class="lede">Choose audio and subtitles for a folder of MKV or MP4 files. Reorder tracks in each file. Save individual tracks or export new MKVs without re-encoding the video.</p>
         <div class="hero-actions">
           <a class="button button-primary" data-app-store aria-disabled="true">
             <svg aria-hidden="true"><use href="#i-download"/></svg>
@@ -76,12 +76,12 @@
         <p class="hero-meta">macOS 14 or later · Local processing · FFmpeg included</p>
         <figure class="shot-frame hero-shot">
           <a class="shot-trigger" href="assets/workspace.webp" aria-haspopup="dialog">
-            <img src="assets/workspace.webp" data-title="Workspace" alt="MKVFix queue with video, audio and subtitle track controls" width="2628" height="1664" fetchpriority="high">
+            <img src="assets/workspace.webp" data-title="Workspace" alt="Queue search, track reorder handles and the Extract button in the MKVFix editor" width="2640" height="1632" fetchpriority="high">
           </a>
         </figure>
         <div class="overview-points" id="overview" data-reveal>
-          <div class="card mini-card"><div class="tile-icon"><svg aria-hidden="true"><use href="#i-grid"/></svg></div><h3>Queue a folder</h3><p>Include subfolders, skip duplicates and drag files into the order you want.</p></div>
-          <div class="card mini-card"><div class="tile-icon"><svg aria-hidden="true"><use href="#i-keyboard"/></svg></div><h3>Edit tracks</h3><p>Rename tracks, change languages and set default or forced flags where available.</p></div>
+          <div class="card mini-card"><div class="tile-icon"><svg aria-hidden="true"><use href="#i-grid"/></svg></div><h3>Queue a folder</h3><p>Scan subfolders, skip duplicates and search by filename, season or episode.</p></div>
+          <div class="card mini-card"><div class="tile-icon"><svg aria-hidden="true"><use href="#i-keyboard"/></svg></div><h3>Edit tracks</h3><p>Drag audio and subtitles into order, rename tracks and set default or forced flags.</p></div>
           <div class="card mini-card"><div class="tile-icon"><svg aria-hidden="true"><use href="#i-bubble"/></svg></div><h3>Bring your subtitles</h3><p>Drop external SRT files into Subtitles for the selected video, then filter the list to find your language.</p></div>
         </div>
       </div>
@@ -93,10 +93,14 @@
       <div class="container">
         <ul class="feature-index" aria-label="Features">
           <li><a href="#overview">Overview</a></li>
+          <li><a href="#order">Search &amp; order</a></li>
+          <li><a href="#extract">Extraction</a></li>
           <li><a href="#info">Inspection</a></li>
           <li><a href="#presets">Presets</a></li>
           <li><a href="#review">Audio &amp; review</a></li>
           <li><a href="#settings">Output</a></li>
+          <li><a href="#energy">Dock &amp; energy</a></li>
+          <li><a href="#pause">Pause &amp; resume</a></li>
           <li><a href="#activity">Activity</a></li>
           <li><a href="#appearance">Appearance</a></li>
         </ul>
@@ -104,6 +108,32 @@
     </div>
 
     <div class="container">
+      <article class="feature" id="order" data-reveal>
+        <div class="feature-copy">
+          <div class="kicker"><svg aria-hidden="true"><use href="#i-search"/></svg>Search &amp; order</div>
+          <h3>Put your preferred tracks first.</h3>
+          <p>Press ⌘F to find a file by name, series, season or episode. Drag the handles in Audio and Subtitles to set the order for that file.</p>
+          <ul class="checks"><li>Move a track without changing its default or forced flags.</li><li>Use Reset Order to undo the moves in either section.</li></ul>
+        </div>
+        <figure class="shot-frame">
+          <a class="shot-trigger" href="assets/order.webp" aria-haspopup="dialog">
+            <img src="assets/order.webp" data-title="Search &amp; order" alt="Two Alpine search results with Spanish above English in both Audio and Subtitles" width="2640" height="1632" loading="lazy">
+          </a>
+        </figure>
+      </article>
+      <article class="feature flip" id="extract" data-reveal>
+        <div class="feature-copy">
+          <div class="kicker"><svg aria-hidden="true"><use href="#i-download"/></svg>Extraction</div>
+          <h3>Save just the tracks you need.</h3>
+          <p>Need the soundtrack or a subtitle file? Select a video and click Extract to save several embedded tracks in their original encoding.</p>
+          <ul class="checks"><li>Right-click a single track and choose Extract Track.</li><li>Keep your original file and export selections intact.</li></ul>
+        </div>
+        <figure class="shot-frame">
+          <a class="shot-trigger" href="assets/extract.webp" aria-haspopup="dialog">
+            <img src="assets/extract.webp" data-title="Extraction" alt="Extract Tracks with English AAC audio and SRT subtitles selected for two separate files" width="2640" height="1632" loading="lazy">
+          </a>
+        </figure>
+      </article>
       <article class="feature" id="info" data-reveal>
         <div class="feature-copy">
           <div class="kicker"><svg aria-hidden="true"><use href="#i-search"/></svg>Inspection</div>
@@ -113,7 +143,7 @@
         </div>
         <figure class="shot-frame ">
           <a class="shot-trigger" href="assets/info.webp" aria-haspopup="dialog">
-            <img src="assets/info.webp" data-title="Inspection" alt="File Information showing the selected movie’s streams, duration and chapter count" width="2440" height="1480" loading="lazy">
+            <img src="assets/info.webp" data-title="Inspection" alt="File Information showing the selected movie’s streams, duration and chapter count" width="2640" height="1632" loading="lazy">
           </a>
         </figure>
       </article>
@@ -152,7 +182,33 @@
         </div>
         <figure class="shot-frame ">
           <a class="shot-trigger" href="assets/settings.webp" aria-haspopup="dialog">
-            <img src="assets/settings.webp" data-title="Output" alt="Output settings with a suffix preview, original handling and notifications" width="1700" height="1354" loading="lazy">
+            <img src="assets/settings.webp" data-title="Output" alt="Output settings with a filename preview, original file handling and Dock icon examples" width="1700" height="1354" loading="lazy">
+          </a>
+        </figure>
+      </article>
+      <article class="feature" id="energy" data-reveal>
+        <div class="feature-copy">
+          <div class="kicker"><svg aria-hidden="true"><use href="#i-chart"/></svg>Dock &amp; energy</div>
+          <h3>Check progress from the Dock.</h3>
+          <p>See overall progress and how many files are left, including the current file. An amber pause badge replaces the count when you pause.</p>
+          <ul class="checks"><li>Keep your Mac awake during exports while the display turns off.</li><li>Choose Never, When Plugged In or Always in Output settings.</li></ul>
+        </div>
+        <figure class="shot-frame">
+          <a class="shot-trigger" href="assets/energy.webp" aria-haspopup="dialog">
+            <img src="assets/energy.webp" data-title="Dock &amp; energy" alt="Dock previews for single, batch and paused exports, with sleep prevention set to When Plugged In" width="1700" height="1354" loading="lazy">
+          </a>
+        </figure>
+      </article>
+      <article class="feature flip" id="pause" data-reveal>
+        <div class="feature-copy">
+          <div class="kicker"><svg aria-hidden="true"><use href="#i-play"/></svg>Pause &amp; resume</div>
+          <h3>Pick up where you paused.</h3>
+          <p>Pause the current file and hold the rest of the batch. Keep MKVFix open and your drives connected, then click Resume to continue from the same point.</p>
+          <ul class="checks"><li>Your Mac can sleep while the export is paused.</li><li>Choose Stop After Current File to finish this file and leave the rest queued.</li></ul>
+        </div>
+        <figure class="shot-frame">
+          <a class="shot-trigger" href="assets/pause.webp" aria-haspopup="dialog">
+            <img src="assets/pause.webp" data-title="Pause &amp; resume" alt="Batch paused at 62% of the first file with Resume available in the footer" width="2640" height="1632" loading="lazy">
           </a>
         </figure>
       </article>
@@ -161,11 +217,11 @@
           <div class="kicker"><svg aria-hidden="true"><use href="#i-chart"/></svg>Activity</div>
           <h3>Follow the batch as it runs.</h3>
           <p>Watch elapsed time, speed and estimated time remaining. Open Activity with ⇧⌘L to see events and live FFmpeg output for each file.</p>
-          <ul class="checks"><li>Copy or save logs while the file is in the queue.</li><li>Skip a job, stop after this file or retry a failed export.</li></ul>
+          <ul class="checks"><li>Copy or save logs with local paths redacted.</li><li>Cancel the current file or retry a failed export.</li></ul>
         </div>
         <figure class="shot-frame ">
           <a class="shot-trigger" href="assets/activity.webp" aria-haspopup="dialog">
-            <img src="assets/activity.webp" data-title="Activity" alt="Activity panel showing completed track inspection for the selected file" width="2440" height="1480" loading="lazy">
+            <img src="assets/activity.webp" data-title="Activity" alt="Activity panel showing completed track inspection for the selected file" width="2640" height="1632" loading="lazy">
           </a>
         </figure>
       </article>
@@ -188,18 +244,24 @@
       <div class="section-head"><h2>Features and pricing</h2></div>
       <div class="card compare-card">
         <table class="compare">
-          <thead><tr><th scope="col">MKVFix</th><th scope="col"><span data-price></span> <small>Mac App Store price · Varies by region</small></th></tr></thead>
+          <thead><tr><th scope="col">MKVFix</th><th scope="col"><span data-price></span> <small>One-time purchase · Mac App Store price varies by region</small></th></tr></thead>
           <tbody>
             <tr><th scope="row">Import</th><td>Add MKV and MP4 files or folders. Scan subfolders, skip duplicates and drag queued files into export order.</td></tr>
+            <tr><th scope="row">Queue search</th><td>Press ⌘F to search by filename, series, season or episode. Combine results with queue filters.</td></tr>
             <tr><th scope="row">File Information</th><td>Search metadata, inspect chapters and attachments, copy a report or export JSON.</td></tr>
             <tr><th scope="row">Track editing</th><td>Select video, audio and subtitle tracks. Edit names, languages and default or forced flags where available.</td></tr>
+            <tr><th scope="row">Track order</th><td>Drag audio and subtitle tracks into order independently. Reset either section without losing edits.</td></tr>
+            <tr><th scope="row">Track extraction</th><td>Save one or several embedded audio and subtitle tracks as separate files. Extract embedded fonts with ASS or SSA subtitles.</td></tr>
             <tr><th scope="row">Subtitles</th><td>Drag in external SRT files, filter tracks and apply ordered language rules.</td></tr>
             <tr><th scope="row">Presets</th><td>Save audio and subtitle preferences for future batches.</td></tr>
             <tr><th scope="row">Audio</th><td>Pass through, convert to AC-3 stereo or 5.1, or keep the original alongside AC-3 on supported tracks.</td></tr>
             <tr><th scope="row">MKV export</th><td>Copy video without re-encoding. Preserve chapters and attachments. Review tracks and filenames before starting.</td></tr>
             <tr><th scope="row">File handling</th><td>Choose output folders and suffixes, avoid name collisions and optionally move verified originals to Trash.</td></tr>
-            <tr><th scope="row">Batch controls</th><td>Cancel the active job and continue, stop after the current file, retry failed or cancelled jobs and reveal results in Finder.</td></tr>
-            <tr><th scope="row">Monitoring</th><td>Track speed and remaining time, save per-file logs and enable completion notifications.</td></tr>
+            <tr><th scope="row">Batch controls</th><td>Pause and resume while MKVFix stays open. Cancel one file, stop after the current file or retry failed and cancelled jobs.</td></tr>
+            <tr><th scope="row">Dock progress</th><td>Show overall export progress, the remaining file count and a pause badge on the Dock icon.</td></tr>
+            <tr><th scope="row">Sleep prevention</th><td>Keep your Mac awake during exports when plugged in, always or never. The display can still turn off.</td></tr>
+            <tr><th scope="row">Monitoring</th><td>Track speed and remaining time, enable completion notifications and reveal results in Finder.</td></tr>
+            <tr><th scope="row">Log privacy</th><td>Copy and Save Log replace local paths with <code>[path]</code>. <a href="./privacy.html#logs">See what remains visible</a>.</td></tr>
             <tr><th scope="row">Personalization</th><td>Choose System, Light or Dark, an accent color and a workspace background.</td></tr>
             <tr><th scope="row">Requirements</th><td>macOS 14 Sonoma or later. FFmpeg and ffprobe are included. Processing runs locally without an account.</td></tr>
           </tbody>
